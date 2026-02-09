@@ -1,93 +1,224 @@
-# nicegui_api_divin
+# 🌍 IP Geolocation with Interactive Map
 
+A modern web application for IP geolocation with an interactive OpenStreetMap interface. Built with FastAPI and NiceGUI.
 
+![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.68+-green.svg)
+![NiceGUI](https://img.shields.io/badge/NiceGUI-Latest-orange.svg)
+![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-## Getting started
+## ✨ Features
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- 🗺️ **Interactive Map**: Real-time IP location display on OpenStreetMap with Leaflet
+- 📍 **Precise Markers**: Blue markers showing exact IP geolocation coordinates
+- 🔄 **Auto-refresh**: Automatic map updates and marker management
+- 🚀 **Fast API**: REST API endpoint for IP geolocation queries
+- 🎨 **Modern UI**: Clean and responsive NiceGUI interface
+- ✅ **IP Validation**: Built-in IP address format validation
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## 🏗️ Architecture
 
-## Add your files
+The project consists of two main components:
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### Backend (FastAPI)
+- **File**: `webserv.py`
+- **Port**: 8000
+- **API Endpoint**: `GET /ip/{ip_address}`
+- **Data Source**: ip-api.com
+
+### Frontend (NiceGUI)
+- **File**: `client.py`
+- **Port**: 8081
+- **Components**: Leaflet map, input field, location display
+- **Map Library**: OpenStreetMap tiles with Leaflet.js
+
+## 📋 Prerequisites
+
+- Python 3.8 or higher
+- Poetry (Python package manager)
+
+## 🚀 Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/divindevalois/nicegui_api_divin.git
+   cd nicegui_api_divin
+   ```
+
+2. **Install dependencies with Poetry**
+   ```bash
+   poetry install
+   ```
+
+## 💻 Usage
+
+### Start the Backend API Server
+
+Open a terminal and run:
+
+```bash
+poetry run uvicorn webserv:app --reload --host 0.0.0.0 --port 8000
+```
+
+The API will be available at `http://localhost:8000`
+
+**API Documentation**: http://localhost:8000/docs (Swagger UI)
+
+### Start the Frontend Client
+
+In a new terminal, run:
+
+```bash
+poetry run python client.py
+```
+
+The web interface will be available at `http://localhost:8081`
+
+### Using the Application
+
+1. Open your browser at `http://localhost:8081`
+2. Enter an IP address (e.g., `8.8.8.8`)
+3. Click the **LOCATE** button
+4. View the location on the interactive map with a blue marker
+
+## 🔍 API Examples
+
+### Get IP Location
+
+```bash
+curl http://localhost:8000/ip/8.8.8.8
+```
+
+**Response:**
+```json
+{
+  "ip": "8.8.8.8",
+  "country": "United States",
+  "city": "Ashburn",
+  "latitude": 39.03,
+  "longitude": -77.5
+}
+```
+
+### Root Endpoint
+
+```bash
+curl http://localhost:8000/
+```
+
+**Response:**
+```json
+{
+  "Hello": "World"
+}
+```
+
+## 📁 Project Structure
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.esiea.fr/divindevalois.djoyumkuate/nicegui_api_divin.git
-git branch -M main
-git push -uf origin main
+nicegui_api_divin/
+├── client.py           # NiceGUI frontend application
+├── webserv.py          # FastAPI backend server
+├── pyproject.toml      # Poetry dependencies
+├── poetry.lock         # Locked dependencies
+├── README.md           # This file
+└── .gitignore          # Git ignore rules
 ```
 
-## Integrate with your tools
+## 🛠️ Dependencies
 
-- [ ] [Set up project integrations](https://gitlab.esiea.fr/divindevalois.djoyumkuate/nicegui_api_divin/-/settings/integrations)
+- **FastAPI**: Modern web framework for building APIs
+- **Uvicorn**: ASGI server for FastAPI
+- **NiceGUI**: Python UI framework
+- **Requests**: HTTP library for API calls
+- **ipaddress**: IP address validation
 
-## Collaborate with your team
+## 🌐 How It Works
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+1. **User Input**: User enters an IP address in the NiceGUI interface
+2. **Validation**: The IP format is validated using Python's `ipaddress` module
+3. **API Call**: Client sends a GET request to the FastAPI backend
+4. **Geolocation**: Backend queries ip-api.com for location data
+5. **Response**: Location data (city, country, coordinates) is returned
+6. **Map Update**: 
+   - Old markers are removed using individual `marker.delete()` calls
+   - New marker is placed at the coordinates
+   - Map centers and zooms to the location
+   - OpenStreetMap tiles display the geographic context
 
-## Test and Deploy
+## 🐛 Troubleshooting
 
-Use the built-in continuous integration in GitLab.
+### Map shows grey background instead of tiles
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+**Solution**: The tile layer should be automatically added. If you see a grey map, check the browser console for errors related to tile loading.
 
-***
+### API connection errors
 
-# Editing this README
+**Solution**: Ensure the FastAPI server is running on port 8000 before starting the NiceGUI client.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### IP not found
 
-## Suggestions for a good README
+**Solution**: Some IPs may not have geolocation data available. Try with common IPs like:
+- `8.8.8.8` (Google DNS)
+- `1.1.1.1` (Cloudflare DNS)
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## 🔧 Configuration
 
-## Name
-Choose a self-explaining name for your project.
+### Changing Ports
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+**Backend Port** (in `webserv.py`):
+```bash
+poetry run uvicorn webserv:app --reload --host 0.0.0.0 --port YOUR_PORT
+```
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+**Frontend Port** (in `client.py`, line 59):
+```python
+ui.run(port=YOUR_PORT)
+```
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+**API URL** (in `client.py`, line 10):
+```python
+API_URL = "http://127.0.0.1:YOUR_BACKEND_PORT"
+```
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## 📸 Screenshots
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Application Interface
+The interface features a clean design with:
+- IP address input field
+- Locate button
+- Location information display
+- Interactive map with OpenStreetMap tiles
+- Zoom controls and markers
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Map Display
+The map shows:
+- Streets, cities, and geographic features
+- Blue marker at the exact IP location
+- Zoom level 12 for detailed view
+- Interactive controls for navigation
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## 🤝 Contributing
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## 📝 License
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+This project is licensed under the MIT License.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## 👤 Author
 
-## License
-For open source projects, say how it is licensed.
+**Divin Devalois**
+- GitLab: [@divindevalois.djoyumkuate](https://gitlab.esiea.fr/divindevalois.djoyumkuate)
+- GitHub: [@divindevalois](https://github.com/divindevalois)
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## 🙏 Acknowledgments
+
+- [ip-api.com](http://ip-api.com) for the geolocation API
+- [OpenStreetMap](https://www.openstreetmap.org) for map tiles
+- [NiceGUI](https://nicegui.io) for the Python UI framework
+- [FastAPI](https://fastapi.tiangolo.com) for the API framework
+
+---
+
+⭐ **Star this repository if you find it helpful!**
